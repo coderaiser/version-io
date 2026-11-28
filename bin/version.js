@@ -23,8 +23,10 @@ if (arg && !isExtended) {
     
     const [e, data] = await tryToCatch(updateVersion, arg);
     
-    if (e)
-        process.exit();
+    if (e) {
+        console.error(e.message);
+        process.exit(1);
+    }
     
     if (data)
         console.log(data);
