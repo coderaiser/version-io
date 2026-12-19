@@ -1,3 +1,10 @@
+2026.12.19, v6.4.0
+
+feature:
+- 36045b7 version: exit code 1 on read error
+- 435bb45 version: pyproject.toml: requires-python, file name in error, badges, lint ai
+- 7ce997d version: pyproject.toml support
+
 2026.11.28, v6.3.0
 
 feature:
