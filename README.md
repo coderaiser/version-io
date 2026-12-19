@@ -1,6 +1,6 @@
 # Version-io
 
-Semantic versioning tool. Apply `major`, `minor`, `patch` and version to `package.json`.
+Semantic versioning tool. Apply `major`, `minor`, `patch` and version to `package.json` or `pyproject.toml` (the nearest one is used).
 
 ## Install
 

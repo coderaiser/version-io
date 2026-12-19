@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 
 import process from 'node:process';
-import readjson from 'readjson';
 import {tryToCatch} from 'try-to-catch';
-import {packageUp} from 'package-up';
-import {updateVersion} from '../lib/version.js';
+import {updateVersion, readManifest} from '../lib/version.js';
 
 const {stringify} = JSON;
 
@@ -34,14 +32,12 @@ if (arg && !isExtended) {
     process.exit();
 }
 
-const name = await packageUp();
-
-if (!name)
-    process.exit();
-
-const [error, info] = await tryToCatch(readjson, name);
+const [error, info] = await tryToCatch(readManifest);
 
 if (!error) {
+    if (!info)
+        process.exit();
+    
     if (!isExtended) {
         console.log(info.version || '<no version>');
         process.exit();
