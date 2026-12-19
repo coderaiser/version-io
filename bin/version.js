@@ -63,3 +63,4 @@ if (error.code === 'ENOENT')
     process.exit(1);
 
 console.error(error.message);
+process.exit(1);
