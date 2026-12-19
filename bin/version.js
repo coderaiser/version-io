@@ -6,6 +6,7 @@ import yargsParser from 'yargs-parser';
 import {help, version} from '../lib/cli.js';
 import {updateVersion, readManifest} from '../lib/version.js';
 
+const isKeyNotKnown = (key) => !known.has(key);
 const {stringify} = JSON;
 
 const args = yargsParser(process.argv.slice(2), {
@@ -37,7 +38,7 @@ const known = new Set([
 
 const [unknown] = Object
     .keys(args)
-    .filter((key) => !known.has(key));
+    .filter(isKeyNotKnown);
 
 if (unknown) {
     console.error(`Unknown argument: '${unknown.length > 1 ? '--' : '-'}${unknown}'`);
