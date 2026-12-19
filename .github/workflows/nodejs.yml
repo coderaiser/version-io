@@ -15,6 +15,7 @@ jobs:
           - 22.x
           - 24.x
           - 26.x
+          - ">= 27.0.0-alpha.0 <= 27.x"
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -26,6 +27,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Install
         run: bun i && bun i redrun -g --no-save --no-save
+      - name: Lint AI
+        uses: coderaiser/ningen@v1
       - name: Lint
         run: redrun fix:lint
       - name: Commit fixes

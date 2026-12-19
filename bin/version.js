@@ -46,9 +46,10 @@ if (!error) {
     const {codeFrameColumns} = await import('@putout/babel');
     
     const result = stringify({
-        version: info.version,
-        engines: info.engines,
-        peerDependencies: info.peerDependencies,
+        'version': info.version,
+        'requires-python': info['requires-python'],
+        'engines': info.engines,
+        'peerDependencies': info.peerDependencies,
     }, null, 4);
     
     console.log(codeFrameColumns(result, {}, {
@@ -61,4 +62,4 @@ if (!error) {
 if (error.code === 'ENOENT')
     process.exit(1);
 
-console.error('package.json:', error.message);
+console.error(error.message);

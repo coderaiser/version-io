@@ -1,4 +1,13 @@
-# Version-io
+# Version-io [![License][LicenseIMGURL]][LicenseURL] [![NPM version][NPMIMGURL]][NPMURL] [![Build Status][BuildStatusIMGURL]][BuildStatusURL] [![Coverage Status][CoverageIMGURL]][CoverageURL]
+
+[NPMIMGURL]: https://img.shields.io/npm/v/version-io.svg?style=flat
+[BuildStatusURL]: https://github.com/coderaiser/version-io/actions?query=workflow%3A%22Node+CI%22 "Build Status"
+[BuildStatusIMGURL]: https://github.com/coderaiser/version-io/workflows/Node%20CI/badge.svg
+[LicenseIMGURL]: https://img.shields.io/badge/license-MIT-317BF9.svg?style=flat
+[NPMURL]: https://npmjs.org/package/version-io "npm"
+[LicenseURL]: https://tldrlegal.com/license/mit-license "MIT License"
+[CoverageURL]: https://coveralls.io/github/coderaiser/version-io?branch=master
+[CoverageIMGURL]: https://coveralls.io/repos/coderaiser/version-io/badge.svg?branch=master&service=github
 
 Semantic versioning tool. Apply `major`, `minor`, `patch` and version to `package.json` or `pyproject.toml` (the nearest one is used).
 
