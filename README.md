@@ -52,6 +52,27 @@ Extended view:
   6 | }
 ```
 
+Show help:
+
+```
+# version -h
+Usage: version [version|major|minor|patch] [options]
+
+Options:
+  -h, --help       display this help and exit
+  -v, --version    output version of version-io and exit
+  -e, --extended   show extended view of manifest
+```
+
+Show version of `version-io`:
+
+```
+# version -v
+v6.4.0
+```
+
+Unknown flags exit with code `1` and never touch `package.json` or `pyproject.toml`.
+
 ## Use as module
 
 Install `version-io` with:

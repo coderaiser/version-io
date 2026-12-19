@@ -2,23 +2,62 @@
 
 import process from 'node:process';
 import {tryToCatch} from 'try-to-catch';
+import yargsParser from 'yargs-parser';
+import {help, version} from '../lib/cli.js';
 import {updateVersion, readManifest} from '../lib/version.js';
 
 const {stringify} = JSON;
 
-const [arg] = process.argv.slice(2);
+const args = yargsParser(process.argv.slice(2), {
+    boolean: [
+        'help',
+        'version',
+        'extended',
+    ],
+    alias: {
+        help: 'h',
+        version: 'v',
+        extended: 'e',
+    },
+    configuration: {
+        'parse-numbers': false,
+        'parse-positional-numbers': false,
+    },
+});
 
-const isExtended = arg && arg === '-e';
+const known = new Set([
+    '_',
+    'help',
+    'h',
+    'version',
+    'v',
+    'extended',
+    'e',
+]);
 
-if (/^(-v|--version)$/.test(arg))
+const [unknown] = Object
+    .keys(args)
+    .filter((key) => !known.has(key));
+
+if (unknown) {
+    console.error(`Unknown argument: '${unknown.length > 1 ? '--' : '-'}${unknown}'`);
+    process.exit(1);
+}
+
+if (args.help) {
+    console.log(help());
     process.exit();
+}
 
-if (arg && !isExtended) {
-    if (arg.startsWith('-')) {
-        console.error(`Unknown argument: '${arg}'`);
-        process.exit(1);
-    }
-    
+if (args.version) {
+    console.log(`v${version}`);
+    process.exit();
+}
+
+const [arg] = args._.map(String);
+const isExtended = args.extended;
+
+if (arg) {
     const [e, data] = await tryToCatch(updateVersion, arg);
     
     if (e) {

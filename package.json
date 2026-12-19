@@ -21,7 +21,8 @@
     "readjson": "^2.0.1",
     "semver": "^7.8.6",
     "try-to-catch": "^4.0.5",
-    "writejson": "^3.0.0"
+    "writejson": "^3.0.0",
+    "yargs-parser": "^22.0.1"
   },
   "engines": {
     "node": ">=22"
